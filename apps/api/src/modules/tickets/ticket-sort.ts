@@ -30,3 +30,11 @@ export const sortTickets = <T extends SortableTicket>(rows: T[]): T[] =>
     const remaining = a.sla.remainingMinutes - b.sla.remainingMinutes
     return remaining !== 0 ? remaining : codeNumber(a.code) - codeNumber(b.code)
   })
+
+/**
+ * เรียงตามรหัส Ticket จากใหม่ไปเก่า ย้ายมาจาก legacy/ticket-utils.ts โค้ดใหม่ให้ใช้ sortTickets
+ * พฤติกรรมเดิม: เทียบรหัสเป็นข้อความ จึงได้ ND-9 มาก่อน ND-1000 (บั๊กตระกูลเดียวกับ docs/issues/001)
+ * พฤติกรรมเดิม: เรียง Array ของผู้เรียกในที่และคืน Array ตัวเดิมกลับไป ไม่คัดลอกก่อนเหมือน sortTickets
+ */
+export const sortByCodeDesc = <T extends { code: string }>(rows: T[]): T[] =>
+  rows.sort((a, b) => (a.code < b.code ? 1 : a.code > b.code ? -1 : 0))
