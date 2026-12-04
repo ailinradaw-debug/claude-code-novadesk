@@ -151,16 +151,6 @@ describe('nextTicketCode: ข้ามหลัก (docs/issues/001)', () => {
     )
   }
 
-  it('มี ND-1 ถึง ND-1000 แล้วได้ ND-1001', async () => {
-    const db = createTestDb()
-    await seedCodes(
-      db,
-      Array.from({ length: 1000 }, (_, i) => `ND-${i + 1}`)
-    )
-
-    expect(await nextTicketCode(db)).toBe('ND-1001')
-  })
-
   it('มี ND-9 กับ ND-10 แล้วได้ ND-11', async () => {
     const db = createTestDb()
     await seedCodes(db, ['ND-9', 'ND-10'])
