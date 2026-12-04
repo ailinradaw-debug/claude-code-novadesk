@@ -33,8 +33,9 @@ export const AppLayout = () => (
         </ul>
       </nav>
     </aside>
-    <main className="min-w-0 px-8 py-7">
+    {/* หน้าแต่ละหน้าวาง <header> เต็มความกว้างเองได้ จึงไม่ใส่ Padding ตรงนี้ */}
+    <div className="flex min-w-0 flex-col">
       <Outlet />
-    </main>
+    </div>
   </div>
 )
