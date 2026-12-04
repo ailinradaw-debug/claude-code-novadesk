@@ -23,3 +23,7 @@ export const getContract = async (db: Db, id: string) => {
 /** สัญญายังใช้งานอยู่ ณ วันที่ที่ระบุ (YYYY-MM-DD ตามเวลาประเทศไทย) */
 export const isContractActive = (contract: { startDate: string; endDate: string }, date: string) =>
   contract.startDate <= date && date <= contract.endDate
+
+/** วันที่ตามเวลาประเทศไทย (UTC+7) รูปแบบ YYYY-MM-DD ใช้เทียบกับช่วงเวลาของสัญญา */
+export const thaiDateOf = (now: Date) =>
+  new Date(now.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10)

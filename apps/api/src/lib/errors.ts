@@ -30,3 +30,6 @@ export const validationError = (error: ZodError) => {
     .join(', ')
   return new AppError(400, 'VALIDATION_ERROR', `ข้อมูลไม่ถูกต้อง ${detail}`)
 }
+
+/** ข้อมูลถูกรูปแบบแต่ใช้ไม่ได้ตามกติกาธุรกิจ เช่น สัญญาสิ้นสุดแล้ว */
+export const unprocessable = (code: string, message: string) => new AppError(422, code, message)
